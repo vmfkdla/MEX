@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세실리즈 인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: 영국 명문 기숙학교 공식 웹사이트, 절제되고 단정하게
+   IDEA 오늘날 영국 사립학교 홈페이지의 구조(유틸리티 바, 명부, 학사 일정)를 1707년 학교에 입힌 것
+   PICTURE 사실적인 문장(紋章), 실제 축척의 뉴 파크 지도와 본관 확대도
+   COLOUR 흰 바탕, 먹색 글자, 학교 색 클라렛, 금색은 선과 문장에만
+   TYPE Cormorant Garamond(영문) + Noto Serif KR(제목), Noto Sans KR(본문)
+   LAYOUT 소개 → 전공 → 자격 → 교정 → 하루 → 입학 순. 명부·일정은 오른쪽 위 바로가기의 별도 화면 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111215);--ink:light-dark(#1a1b20,#ecebe6);--soft:light-dark(#62646d,#a4a4a2);--line:light-dark(#e6e3dd,#2b2c30);--panel:light-dark(#f7f5f1,#18191c);--claret:#6b1726;--claret2:light-dark(#6b1726,#c25a6b);--gold:#b38b3a;--park:light-dark(#dfe8d6,#1d261e);--park2:light-dark(#c9d9bc,#263226);--water:light-dark(#a9c8da,#294353);--field:light-dark(#ece3c8,#2f2b20)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.15}
+h2{font-family:"Noto Serif KR",serif;font-weight:700;font-size:clamp(28px,3.4vw,38px)}
+h3{font-family:"Noto Serif KR",serif;font-weight:700;font-size:19px}
+p{margin:0 0 1em}
+.en{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;color:var(--soft)}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--panel)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:28px}
+.lede{color:var(--soft);max-width:66ch}
+.sub{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}
+/* 머리 */
+.util{background:var(--claret);color:#f5ece6;font-size:13px}
+.util .wrap{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 22px;padding:8px max(5vw,16px);max-width:none}
+.util a{text-decoration:none;opacity:.88;padding:2px 0}
+.util a.home{margin-right:auto;opacity:1}
+.util a:hover,.util a[aria-current=page]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.mast{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:38px;height:47px;flex:none}
+.logo b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:700;line-height:1}
+.logo small{display:block;font-size:12px;color:var(--soft)}
+.nav{display:flex;flex-wrap:wrap;gap:2px 20px;margin-left:auto;font-size:14px}
+.nav a{text-decoration:none;color:var(--soft);padding:6px 0}
+.nav a:hover{color:var(--ink)}
+/* 첫 화면 */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,6vw,90px);align-items:center}
+.crest{width:100%;max-width:360px;justify-self:center;display:block}
+.hero .ename{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.4vw,28px);font-weight:600;color:var(--claret2)}
+.hero h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(46px,6vw,76px);line-height:1.05;margin:4px 0 18px}
+.hero p{font-size:17px;max-width:54ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0}
+.facts div{padding:12px 0}
+.facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.1}
+.facts span{font-size:13px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid var(--ink);text-decoration:none;font-size:15px}
+.btn.fill{background:var(--claret);border-color:var(--claret);color:#fff}
+a:focus-visible,button:focus-visible,.seg:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* 학교 소개 */
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,72px)}
+.letter p{font-family:"Noto Serif KR",serif;line-height:1.95}
+.sign{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;margin-top:6px}
+.sign small{display:block;font-family:"Noto Sans KR",sans-serif;font-style:normal;font-size:13px;color:var(--soft)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hist b{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.1;color:var(--claret2)}
+.hist span{font-size:15px}
+.world{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:28px}
+.world div{padding:20px 22px 22px 0}
+.world div+div{padding-left:22px;border-left:1px solid var(--line)}
+.world b{display:block;font-family:"Noto Serif KR",serif;font-size:17px;margin-bottom:8px}
+.world p{font-size:15px;color:var(--soft);margin:0}
+/* 교정 */
+.maps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.mapbox{border:1px solid var(--line);background:var(--bg)}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+.seg{cursor:pointer}
+.seg.on rect,.seg.on circle,.seg:hover rect,.seg:hover circle{stroke:#1a1b20;stroke-width:3}
+.rooms{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.rooms button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;font-size:14px;color:inherit;background:var(--bg);border:1px solid var(--line);padding:8px 10px;cursor:pointer;min-height:48px}
+.rooms i{font-style:normal;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:20px;min-width:22px;text-align:center;border-bottom:3px solid var(--c)}
+.rooms button.on{border-color:var(--ink)}
+.detail{margin-top:12px;padding:14px 16px;background:var(--bg);border-left:3px solid var(--c,var(--claret))}
+.detail p{margin:4px 0 0;font-size:15px}
+/* 표 */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:500;color:var(--soft);font-size:13px;border-bottom-color:var(--ink)}
+td.c{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:19px}
+.nowrap{white-space:nowrap}
+/* 자격 */
+.quals{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,64px)}
+.ladder{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.ladder li{display:grid;grid-template-columns:104px 130px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.ladder b{font-family:"Cormorant Garamond",serif;font-size:20px;white-space:nowrap}
+.ladder strong{font-family:"Noto Serif KR",serif;font-weight:700}
+.ladder span{color:var(--soft)}
+.course{padding:12px 0;border-bottom:1px solid var(--line)}
+.course b{font-family:"Noto Serif KR",serif}
+.course span{display:block;color:var(--soft);font-size:15px}
+/* 하루 */
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--ink)}
+.day div{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.day time{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1;font-weight:600}
+.day b{display:block;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;margin:6px 0 4px}
+.day span{font-size:13px;color:var(--soft);line-height:1.5;display:block}
+/* 입학 */
+.admit .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
+.admit ol{margin:0;padding-left:1.3em}
+.admit li{margin-bottom:10px}
+.box{border:1px solid var(--line);padding:22px;background:var(--bg)}
+.box dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;font-size:15px}
+.box dt{color:var(--soft)}
+.box dd{margin:0}
+/* 명부 */
+.view[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.chip{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--c,var(--ink))}
+.reg td:first-child{width:64px}
+.thumb{width:48px;height:60px;position:relative;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,var(--panel));border-bottom:3px solid var(--c)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.thumb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif KR",serif;font-weight:700;font-size:20px;color:color-mix(in srgb,var(--c) 60%,var(--ink))}
+.gh td{background:var(--panel);font-family:"Cormorant Garamond",serif;font-weight:700;font-size:19px;padding-top:16px}
+.staff h3.grp{font-size:17px;color:var(--soft);font-weight:500;margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.staff h3.grp:first-of-type{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--line);align-items:start}
+.card .thumb{width:72px;height:90px}
+.card b{font-family:"Noto Serif KR",serif;font-size:17px;display:block}
+.card .rl{font-size:13px;color:var(--soft);line-height:1.45;margin:2px 0 6px}
+.card p{font-size:14px;margin:0;line-height:1.55}
+.term{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:36px}
+.term div{border-top:3px solid var(--claret);padding-top:12px}
+.term b{font-family:"Cormorant Garamond",serif;font-size:24px;display:block;line-height:1.1}
+.term span{font-size:14px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.tabs{position:sticky;top:72px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);max-width:none}
+.tabs button{font:inherit;font-size:14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--soft);padding:12px 12px;min-height:46px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink);border-bottom-color:var(--claret)}
+.pbtn{padding:0;border:0;background:none;cursor:zoom-in;display:block}
+dialog{border:0;padding:0;max-width:min(720px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,10,14,.6)}
+.pf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.pfpic{position:relative;aspect-ratio:2/3;background:color-mix(in srgb,var(--c) 22%,var(--panel));border-right:4px solid var(--c)}
+.pfpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.pfpic span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif KR",serif;font-weight:900;font-size:72px;color:color-mix(in srgb,var(--c) 60%,var(--ink))}
+.pfbody{padding:26px 24px;position:relative}
+.pfbody h3{font-size:24px;padding-right:40px}
+.pfbody .rl{font-size:14px;color:var(--soft);margin:4px 0 18px}
+.pfbody dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0 0 18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.pfbody dt{color:var(--soft)}
+.pfbody dd{margin:0}
+.pfbody p{font-size:15px;margin:0}
+.pfx{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.totop{position:fixed;right:max(16px,3vw);bottom:24px;z-index:6;width:48px;height:48px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+@media(max-width:600px){.pf{grid-template-columns:minmax(0,1fr)}.pfpic{aspect-ratio:4/3;border-right:0;border-bottom:4px solid var(--c)}.pfpic img{object-position:50% 8%}}
+@media(prefers-reduced-motion:reduce){.totop{transition:none}}
+footer{background:var(--claret);color:#efe3dd;padding:34px max(5vw,16px);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer svg{width:34px;height:42px;vertical-align:middle;margin-right:10px}
+@media(max-width:900px){.two,.quals,.admit .wrap{grid-template-columns:minmax(0,1fr)}.nav{display:none}.world{grid-template-columns:repeat(2,minmax(0,1fr))}.world div:nth-child(3){padding-left:0;border-left:0}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero .wrap,.maps{grid-template-columns:minmax(0,1fr)}.crest{max-width:220px;justify-self:start}.term{grid-template-columns:minmax(0,1fr)}.ladder li{grid-template-columns:92px minmax(0,1fr)}.ladder span{grid-column:2}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr:not(.gh){display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:1px 0}.stack td:first-child{grid-row:span 6}.stack td[data-l]::before{content:attr(data-l) " ";color:var(--soft);font-size:12px}.gh td{display:block}.facts b{font-size:22px}.world{grid-template-columns:minmax(0,1fr)}.world div,.world div+div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}.majors thead{display:none}.majors tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}.majors td{border:0;padding:2px 0}.majors td.c{grid-column:1/-1}.majors td[data-l]::before{content:attr(data-l) " · ";color:var(--soft);font-size:12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="crest" viewBox="0 0 520 640"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".35" stop-color="#d9b25a"/><stop offset=".6" stop-color="#a8792a"/><stop offset=".8" stop-color="#e6c877"/><stop offset="1" stop-color="#8a6420"/></linearGradient><linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc92"/><stop offset=".5" stop-color="#c79b45"/><stop offset="1" stop-color="#8c6622"/></linearGradient><linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3263a"/><stop offset="1" stop-color="#5c0f1d"/></linearGradient><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#e4dccb"/></linearGradient><linearGradient id="paperBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cfba"/><stop offset="1" stop-color="#b7aa90"/></linearGradient><clipPath id="field"><path d="M120 196H400V352C400 438 340 494 260 528C180 494 120 438 120 352Z"/></clipPath><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-opacity=".08" stroke-width="1.2"/></pattern></defs><g transform="translate(260 110)"><path d="M-86 52C-60 34-30 28 0 28S60 34 86 52L80 70C56 58 28 54 0 54S-56 58-80 70Z" fill="url(#velvet)"/><path d="M-82 54C-70 6-34-30 0-34C34-30 70 6 82 54" fill="url(#velvet)"/><path d="M-80 54C-74 14-50-14-20-24" fill="none" stroke="url(#goldV)" stroke-width="9" stroke-linecap="round"/><path d="M80 54C74 14 50-14 20-24" fill="none" stroke="url(#goldV)" stroke-width="9" stroke-linecap="round"/><path d="M0 54V-30" stroke="url(#goldV)" stroke-width="9"/><g fill="#f7f1e2" stroke="#8a6420" stroke-width="1"><circle cx="-62" cy="18" r="3.4"/><circle cx="-44" cy="-4" r="3.4"/><circle cx="-26" cy="-18" r="3.4"/><circle cx="62" cy="18" r="3.4"/><circle cx="44" cy="-4" r="3.4"/><circle cx="26" cy="-18" r="3.4"/><circle cx="0" cy="-8" r="3.4"/><circle cx="0" cy="18" r="3.4"/></g><circle cx="0" cy="-42" r="13" fill="url(#gold)" stroke="#6e4c14" stroke-width="1.5"/><path d="M-5 -56h10v-10h9v-10h-9v-10h-10v10h-9v10h9z" fill="url(#gold)" stroke="#6e4c14" stroke-width="1.5"/><rect x="-92" y="62" width="184" height="26" rx="4" fill="url(#gold)" stroke="#6e4c14" stroke-width="1.5"/><g fill="#7e1730" stroke="#3d0a14" stroke-width="1"><rect x="-6" y="67" width="12" height="16" rx="3"/></g><g fill="#1f4f9e" stroke="#0d244a" stroke-width="1"><ellipse cx="-50" cy="75" rx="9" ry="7"/><ellipse cx="50" cy="75" rx="9" ry="7"/></g><g fill="#f7f1e2"><circle cx="-26" cy="75" r="3.5"/><circle cx="26" cy="75" r="3.5"/><circle cx="-74" cy="75" r="3.5"/><circle cx="74" cy="75" r="3.5"/></g><path d="M-92 62C-90 50-82 44-74 44M92 62C90 50 82 44 74 44" fill="none" stroke="url(#goldV)" stroke-width="6"/><g fill="url(#gold)" stroke="#6e4c14" stroke-width="1.2"><path d="M-82 62l-10-20 14 6 6-14 6 14 6-6-2 20z"/><path d="M82 62l10-20-14 6-6-14-6 14-6-6 2 20z"/><path d="M-12 62l-4-18 10 4 6-12 6 12 10-4-4 18z"/></g></g><g filter="none"><path d="M112 188H408V352C408 444 344 502 260 538C176 502 112 444 112 352Z" fill="url(#gold)" stroke="#5e4111" stroke-width="2.5"/><g clip-path="url(#field)"><rect x="120" y="190" width="35" height="350" fill="#f1eee7"/><rect x="155" y="190" width="35" height="350" fill="#c8641e"/><rect x="190" y="190" width="35" height="350" fill="#d4ac4c"/><rect x="225" y="190" width="35" height="350" fill="#1f4f9e"/><rect x="260" y="190" width="35" height="350" fill="#1a1a1f"/><rect x="295" y="190" width="35" height="350" fill="#a51d2d"/><rect x="330" y="190" width="35" height="350" fill="#5b3292"/><rect x="365" y="190" width="35" height="350" fill="#246b43"/><rect x="120" y="190" width="280" height="350" fill="url(#hatch)"/><rect x="120" y="190" width="280" height="86" fill="#5d1322"/><rect x="120" y="190" width="280" height="86" fill="url(#hatch)"/><line x1="120" y1="276" x2="400" y2="276" stroke="url(#gold)" stroke-width="4"/><g transform="translate(260 233)"><g stroke="#5a3d0e" stroke-width="1.6" fill="url(#gold)"><path d="M-96 0a26 26 0 1 0 0.1 0z" transform="translate(0 -26)"/><rect x="-70" y="-5.5" width="150" height="11" rx="3"/><path d="M62 5h22v20h-6v-8h-5v12h-6v-12h-5z"/><rect x="-74" y="-9" width="10" height="18" rx="2"/></g><circle cx="-96" r="13" fill="#5d1322" stroke="#5a3d0e" stroke-width="1.6"/><path d="M-96 -9v18M-105 0h18" stroke="url(#gold)" stroke-width="4"/><circle cx="-96" r="3" fill="#5d1322"/></g><rect x="120" y="190" width="280" height="350" fill="url(#shade)"/></g><path d="M120 196H400V352C400 438 340 494 260 528C180 494 120 438 120 352Z" fill="none" stroke="#3a2a0a" stroke-width="1.5"/></g><g transform="translate(260 566)"><path d="M-222 -10 -184 -24 -178 26 -222 14 -204 4Z" fill="url(#paperBack)" stroke="#6b5a3a" stroke-width="1.5"/><path d="M222 -10 184 -24 178 26 222 14 204 4Z" fill="url(#paperBack)" stroke="#6b5a3a" stroke-width="1.5"/><path d="M-188 -26C-120 -6 120 -6 188 -26V22C120 42 -120 42 -188 22Z" fill="url(#paper)" stroke="#6b5a3a" stroke-width="1.5"/><text y="11" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="22" fill="#4a1019" textLength="300" lengthAdjust="spacingAndGlyphs">DOMVM REGIT QVI SERVIT</text></g></symbol></svg>
+
+<div class="util"><div class="wrap">
+<a class="home" href="#top" data-v="home">← 처음으로</a><a href="#calendar" data-v="calendar">학사 일정</a><a href="#students" data-v="students">학생 명부</a><a href="#staff" data-v="staff">교직원 명부</a><a href="#admissions" data-v="admissions">입학 안내</a>
+</div></div>
+<header class="mast"><div class="wrap">
+<a class="logo" href="#top"><svg aria-hidden="true"><use href="#crest"/></svg><span><b>Cecily's Inn</b><small>세실리즈 인 · 1648</small></span></a>
+<nav class="nav"><a href="#about">학교 소개</a><a href="#roles">메이드의 역할</a><a href="#admissions">입학 안내</a><a href="#calendar">학사 일정</a></nav>
+</div></header>
+
+<main>
+<div class="view" id="v-home">
+<section class="band hero" id="top"><div class="wrap">
+<svg class="crest" viewBox="0 0 520 640" role="img" aria-label="세실리즈 인 문장"><use href="#crest"/></svg>
+<div>
+<div class="ename">Cecily's Inn</div>
+<h1>세실리즈 인</h1>
+<p>가사부터 첩보, 외교, 재정, 군사까지. 세실리즈 인은 여덟 전공의 메이드를 길러 온 영국의 명문 아카데미입니다. 학교 자체가 하나의 실습 저택이며, 학생들은 리치먼드의 왕립 사냥터 뉴 파크 안에서 배우고 일하고 살아갑니다.</p>
+<div class="facts"><div><b>1648</b><span>창립</span></div><div><b>1660</b><span>왕실 특허</span></div><div><b>8</b><span>전공</span></div></div>
+<div class="btns"><a class="btn fill" href="#about">학교 소개</a><a class="btn" href="#admissions">입학 안내</a></div>
+</div>
+</div></section>
+
+<!-- 1. 학교 소개: 학장 인사 + 세계 + 연혁 -->
+<section class="band alt" id="about"><div class="wrap">
+<div class="sh"><h2>학교 소개</h2><span class="en">About the Inn</span></div>
+<div class="two">
+<div class="letter">
+<div class="sub"><h3>학장 인사</h3><span class="en">From the Principal</span></div>
+<p>세실리즈 인은 실력만을 봅니다. 출신과 키, 성별은 입학을 막는 이유가 되지 못합니다. 대신 이곳의 모든 출입은 기록되고, 모든 서명에는 책임이 따르며, 모든 단계는 시험으로만 오릅니다.</p>
+<p>우리 졸업생은 공작가의 저택을 움직이고, 궁정의 장부를 지키며, 대륙의 전선에서 왕실의 방패가 됩니다. 그 첫걸음은 언제나 같습니다. 모서리의 먼지부터.</p>
+<p>정문은 열려 있습니다. 변명은 짧게, 각오는 길게 가져오십시오.</p>
+<div class="sign">Eleanor Granger<small>학장 · 평의회 의장</small></div>
+</div>
+<div>
+<div class="sub"><h3>연혁</h3><span class="en">History</span></div>
+<ol class="hist">
+<li><b>1648</b><span>세실리 그레인저가 학교를 세우고 초대 학장에 오름</span></li>
+<li><b>1660</b><span>찰스 2세의 왕실 특허장. 7년 도제를 4년 정규 과정으로 대신하고, 뉴 파크를 교정으로 하사받음</span></li>
+<li><b>1686</b><span>창립자 서거. 앤 휘틀록이 제2대 학장에 취임</span></li>
+<li><b>1702</b><span>앤 휘틀록이 평의회로 옮기고, 엘리너 그레인저가 제3대 학장에 취임</span></li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<!-- 메이드의 역할 -->
+<section class="band" id="roles"><div class="wrap">
+<div class="sh"><h2>메이드의 역할</h2><span class="en">The Office of a Maid</span></div>
+<p class="lede">1707년, 메이드는 집안일을 넘어 나라의 살림을 맡는 전문직입니다. 대귀족의 저택에서 궁정까지, 메이드의 손을 거치지 않는 문은 없습니다.</p>
+<div class="world">
+<div><b>메이드가 움직이는 나라</b><p>메이드는 가사부터 첩보, 외교, 재정, 군사까지 맡는 대우 높은 전문직입니다. 왕실의 가정 관직이 실권을 지니고, 그 자리를 메이드가 맡습니다.</p></div>
+<div><b>왕립 자격원</b><p>메이드의 단계는 왕립 자격원의 등록부에 오릅니다. 등재는 곧 공인이며, 말소는 사회적 사망입니다.</p></div>
+<div><b>술식과 잔광</b><p>마법은 자연철학의 한 분과입니다. 인가받은 술식만 합법이며, 술식을 쓰면 전공의 색과 단계의 밝기로 잔광이 남습니다.</p></div>
+<div><b>섬기되 소유하지 않는다</b><p>메이드는 집을 움직이지만 작위와 영지와 의석은 가질 수 없습니다. 대신 떠나며 쓰는 평가서 한 장이 가문의 격을 정합니다.</p></div>
+</div>
+</div></section>
+
+</div>
+
+<div class="view" id="v-admissions" hidden>
+<nav class="tabs" aria-label="입학 안내 목차"><div class="wrap"><button type="button" data-go="adm-info">입학 안내</button><button type="button" data-go="adm-majors">전공</button><button type="button" data-go="adm-quals">자격과 과정</button><button type="button" data-go="adm-grounds">교정</button><button type="button" data-go="adm-day">하루 일과</button></div></nav>
+<section class="band admit alt" id="adm-info"><div class="wrap">
+<div>
+<div class="sh"><h2>입학 안내</h2><span class="en">Admissions</span></div>
+<ol>
+<li>입학 나이는 11세, 재적은 최대 7년입니다.</li>
+<li>학기 중 수시 편입을 받습니다. 다른 저택에서 딴 자격은 그대로 인정합니다.</li>
+<li>자격이 없는 편입생은 왕립 자격원 배치 평가에 따라 과정 Ⅰ부터 시작합니다.</li>
+<li>학생은 관례상 여학생이나, 남학생도 예외 입학으로 받습니다.</li>
+<li>교관 지원자, 후원자, 방문객은 학장실에서 학장이 직접 맞습니다.</li>
+</ol>
+<div class="btns" style="margin-top:24px"><a class="btn fill" href="#calendar">학사 일정 보기</a></div>
+</div>
+<div class="box"><h3 style="margin-bottom:14px">방문 안내</h3><dl>
+<dt>정문</dt><dd>Room Six 문루. 모든 방문객은 이름과 용건을 명부에 적습니다.</dd>
+<dt>위치</dt><dd>런던 남서쪽 리치먼드, 뉴 파크</dd>
+<dt>평가관</dt><dd>학기 중 매주 목요일 상주</dd>
+<dt>견학</dt><dd>중앙 탑 Room Nine은 일반 견학이 허락되지 않습니다.</dd>
+</dl></div>
+</div></section>
+<section class="band" id="adm-majors"><div class="wrap">
+<div class="sh"><h2>여덟 전공</h2><span class="en">The Eight Colours</span></div>
+<p class="lede">전공마다 색과 구역, 술식이 따로 있습니다. 각 색의 정점에는 L8만 임기제로 오르는 국가 관직이 있으며, 여러 색을 딸수록 '팔색조'에 가까워집니다.</p>
+<div class="scroll"><table class="majors"><thead><tr><th>색</th><th>구역</th><th>전공</th><th>술식</th><th>최고 관직</th></tr></thead><tbody id="majorRows"></tbody></table></div>
+</div></section>
+<section class="band alt" id="adm-quals"><div class="wrap">
+<div class="sh"><h2>자격과 과정</h2><span class="en">Qualifications &amp; Courses</span></div>
+<div class="quals">
+<div>
+<p class="lede">단계는 수치가 아니라 시험과 평가로만 오릅니다. 단계 이름은 직급일 뿐 칭호가 아니며, 부를 때는 평범한 경칭을 씁니다.</p>
+<ul class="ladder" id="ladder"></ul>
+</div>
+<div>
+<div class="sub"><h3>네 과정</h3><span class="en">Courses</span></div>
+<div class="course"><b>과정 Ⅰ · 기초</b><span>Entry 단계. 지망하는 전공 색의 리본을 받습니다.</span></div>
+<div class="course"><b>과정 Ⅱ · 정규</b><span>L1~L2. 과정 말에 실습 저택으로 2주간 파견됩니다.</span></div>
+<div class="course"><b>과정 Ⅲ · 전공</b><span>주전공 Diploma를 밟으며 L3를 준비합니다.</span></div>
+<div class="course"><b>과정 Ⅳ · 종료</b><span>L3 시험과 외부 종료 평가를 거쳐 열쇠 수여식에서 자기 열쇠를 받습니다.</span></div>
+<p class="note" style="font-size:14px">보통 7년, 우수하면 5~6년, 4년 졸업은 수년에 한 명 나오는 천재뿐입니다. 자격의 크기는 Diploma(주전공), Certificate(부전공), Award(단기)로 나뉩니다.</p>
+</div>
+</div>
+</div></section>
+<section class="band alt" id="adm-grounds"><div class="wrap">
+<div class="sh"><h2>교정</h2><span class="en">The Grounds</span></div>
+<p class="lede">런던 남서쪽 리치먼드, 8마일 벽돌담으로 둘러싸인 왕립 사냥터 뉴 파크 전체가 교정입니다. 왼쪽은 실제 축척의 공원 전도, 오른쪽은 공원 한가운데 있는 본관을 확대한 평면도입니다. 구역을 누르면 설명이 나옵니다.</p>
+<div class="maps">
+<figure class="mapbox" style="margin:0"><div id="park"></div><figcaption><span>뉴 파크 전도 · 약 2,360에이커</span><span>북쪽이 위</span></figcaption></figure>
+<figure class="mapbox" style="margin:0"><div id="plan"></div><figcaption><span>본관 확대도 · 네 안뜰과 중앙 탑</span><span>남쪽이 정문</span></figcaption></figure>
+</div>
+<ul class="rooms" id="rooms"></ul>
+<div class="detail" id="detail"></div>
+</div></section>
+<section class="band" id="adm-day"><div class="wrap">
+<div class="sh"><h2>하루 일과</h2><span class="en">The Daily Round</span></div>
+<div class="day" id="dayRows"></div>
+
+</div></section>
+</div>
+
+<div class="view" id="v-calendar" hidden>
+<section class="band"><div class="wrap">
+<div class="sh"><h2>학사 일정</h2><span class="en">Term Dates · 1706–07</span></div>
+<div class="term">
+<div><b>Michaelmas Term</b><span>가을 학기 · 9월 ~ 12월</span></div>
+<div><b>Lent Term</b><span>봄 학기 · 1월 ~ 부활절</span></div>
+<div><b>Summer Term</b><span>여름 학기 · 부활절 ~ 7월</span></div>
+</div>
+<h3 style="margin-bottom:10px">연간 행사</h3>
+<div class="scroll"><table><thead><tr><th>때</th><th>행사</th><th>내용</th></tr></thead><tbody id="eventRows"></tbody></table></div>
+<h3 style="margin:36px 0 10px">매주</h3>
+<div class="scroll"><table><thead><tr><th>요일</th><th>내용</th></tr></thead><tbody id="weekRows"></tbody></table></div>
+</div></section>
+</div>
+
+<div class="view" id="v-students" hidden>
+<section class="band"><div class="wrap">
+<div class="sh"><h2>학생 명부</h2><span class="en">Register of Pupils · 1707</span></div>
+<p class="lede">재학생 23명. 나이는 1707년 5월 1일 기준이며, 과정 Ⅰ 학생은 명부에 따로 싣지 않습니다.</p>
+<div class="chips" id="sChips"></div>
+<div class="scroll"><table class="stack reg"><thead><tr><th></th><th>이름</th><th>전공</th><th>과정</th><th>단계</th><th>나이</th></tr></thead><tbody id="sRows"></tbody></table></div>
+</div></section>
+</div>
+
+<div class="view staff" id="v-staff" hidden>
+<section class="band"><div class="wrap">
+<div class="sh"><h2>교직원 명부</h2><span class="en">Staff &amp; Council</span></div>
+<div id="staffList"></div>
+<p class="note">L6 이상의 메이드는 봉랍 술식으로 몸과 얼굴을 전성기에 고정하므로, 실제 나이보다 젊어 보입니다.</p>
+</div></section>
+</div>
+</main>
+
+<dialog id="profile" aria-labelledby="pfName"><div class="pf"><div class="pfpic" id="pfPic"></div><div class="pfbody"><button type="button" class="pfx" id="pfClose" aria-label="닫기">×</button><h3 id="pfName"></h3><div class="rl" id="pfRole"></div><dl><dt>전공</dt><dd id="pfMajor"></dd><dt>등급</dt><dd id="pfGrade"></dd><dt>나이</dt><dd id="pfAge"></dd></dl><p id="pfIntro"></p></div></div></dialog>
+<button type="button" class="totop" id="totop" aria-label="맨 위로">↑</button>
+<footer><div class="wrap"><span><svg aria-hidden="true"><use href="#crest"/></svg>Cecily's Inn · By Royal Charter, 1660 · Richmond New Park</span></div></footer>
+
+<script>
+{
+const C = {White:"#e8e4dc",Orange:"#c8641e",Gold:"#d4ac4c",Blue:"#1f4f9e",Black:"#2a2a30",Red:"#a51d2d",Purple:"#5b3292",Green:"#246b43",None:"#9a958c",Claret:"#6b1726"};
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $ = id => document.getElementById(id);
+const thumb = (n, name, c) => `<div class="thumb" style="--c:${C[c]}"><span>${esc(name.slice(0,1))}</span><img src="${n}.png" alt="" loading="lazy" onerror="this.remove()"></div>`;
+
+const MAJORS = [["White","Room One","하우스키핑","정화 · 보존","궁내관장"],["Orange","Room Two","주방 · 약제","연금 · 독 감별","궁정 약제관장"],["Gold","Room Three","열쇠와 장부","계약 · 봉인","재무경"],["Blue","Room Four","의전 · 외교","화술 · 통역 · 인장","의전관"],["Black","Room Five","소문 · 첩보","차폐 · 도청 · 기억","국무비서"],["Red","Room Six","풋맨 · 방위","호신 · 방어 결계","원수"],["Purple","Room Seven","레이디스 메이드 · 위장","환영 · 변장","의상관"],["Green","Room Eight","스튜어드 · 통치","측량 · 토지","궁내 대집사"]];
+$("majorRows").innerHTML = MAJORS.map(m => `<tr><td class="c">${m[0]}</td><td data-l="구역" class="nowrap">${m[1]}</td><td data-l="전공">${m[2]}</td><td data-l="술식">${m[3]}</td><td data-l="최고 관직">${m[4]}</td></tr>`).join("");
+
+const LADDER = [["Entry · L1","견습 메이드","Entry는 과정 Ⅰ의 학생. L1은 상급 메이드의 감독 아래 근무"],["L2","정규 메이드","혼자 근무할 수 있음"],["L3","상급 메이드","주인이 위임한 범위에서 서명. 졸업 기준"],["L4~5","차석 메이드","저택 운영 전반, 하급 귀족과 동석"],["L6~7","수석 메이드","교관과 궁정직"],["L8","—","존경의 뜻으로 이름을 두지 않음. 국가 관직의 자격"]];
+$("ladder").innerHTML = LADDER.map(r => `<li><b>${r[0]}</b><strong>${r[1]}</strong><span>${r[2]}</span></li>`).join("");
+
+const DAY = [["06:00","Rising","기상. Red 학생은 마구간으로"],["07:00","Breakfast","서번츠 홀 아침 식사"],["08:00","Morning Lessons","전공 수업과 실습"],["13:00","Household Duties","저택 실무 실습"],["18:00","Dinner in Hall","대연회장 홀 식사"],["21:00","Private Study","자습과 편지"],["22:00","Lights Out","소등"]];
+$("dayRows").innerHTML = DAY.map(d => `<div><time>${d[0]}</time><b>${d[1]}</b><span>${d[2]}</span></div>`).join("");
+
+const EVENTS = [["5월 1일","May Day","화환을 엮어 기둥을 돕니다."],["7월","Key Ceremony","열쇠 수여식. 학장이 이름을 새긴 열쇠를 건네고 첫 근무지를 발표합니다."],["9월","학년 시작","Michaelmas Term 개강."],["9월 29일","Michaelmas","졸업생 기부 순위 발표. 1위는 평의회 졸업생 대표석에 앉습니다."],["학기마다","Mock Banquet","모의 연회. 가상의 귀빈을 모시는 실전 시험입니다."],["학기말","Masque Night","가면극의 밤. 서열이 사라지고 분장은 Purple이 맡습니다."]];
+$("eventRows").innerHTML = EVENTS.map(e => `<tr><td class="nowrap">${e[0]}</td><td class="nowrap">${e[1]}</td><td>${e[2]}</td></tr>`).join("");
+const WEEK = [["월요일","세탁. Room One이 증기로 가득합니다."],["화요일","다림질."],["목요일","왕립 자격원 평가관 상주. 시험 기간에는 매일."],["금요일","기숙 동 방 점검."],["주말 · 공휴일","졸업생 방문일."]];
+$("weekRows").innerHTML = WEEK.map(w => `<tr><td class="nowrap">${w[0]}</td><td>${w[1]}</td></tr>`).join("");
+
+/* 교정: 공원 전도 + 본관 확대도 */
+const ROOMS = [
+ {id:"r9",n:"9",name:"Room Nine",c:"Claret",d:"중앙 탑. 1층은 현관 홀, 2층은 창립자 기념실입니다. 일반 견학은 허락되지 않습니다."},
+ {id:"r1",n:"1",name:"Room One",c:"White",d:"세탁장 · 린넨실 · 침실 회랑. 세탁은 월요일, 다림질은 화요일이 관례입니다."},
+ {id:"r2",n:"2",name:"Room Two",c:"Orange",d:"주방 · 스틸룸. 선반에는 로즈마리, 라벤더, 장미수 병이 줄지어 있습니다."},
+ {id:"r3",n:"3",name:"Room Three",c:"Gold",d:"열쇠방 · 장부실. 학교의 모든 열쇠와 장부가 모입니다."},
+ {id:"r4",n:"4",name:"Room Four",c:"Blue",d:"대연회장 · 응접실. 홀 식사, 모의 연회, 열쇠 수여식이 열립니다."},
+ {id:"r5",n:"5",name:"Room Five",c:"Black",d:"서번츠 홀. 하인들의 식당이자 소문의 중심입니다."},
+ {id:"r6",n:"6",name:"Room Six",c:"Red",d:"마구간 · 정문 문루. 모든 방문객의 이름과 용건이 명부에 적힙니다."},
+ {id:"r7",n:"7",name:"Room Seven",c:"Purple",d:"의상실. 거울 앞에서는 단계가 아니라 솜씨가 서열입니다."},
+ {id:"r8",n:"8",name:"Room Eight",c:"Green",d:"농장 · 관리 사무소. 공원 서쪽의 밭과 목초지, 사슴 무리, 숲과 연못, 8마일 벽돌담을 돌보며 자급자족을 책임집니다."},
+ {id:"rd",n:"D",name:"기숙 동",c:"None",d:"2인 1실, 수석 학생만 1인실. 사감이 열쇠 장부로 모든 출입을 기록합니다. 학장실은 북쪽 동 2층, 평의회실은 남쪽 동 1층입니다."}
+];
+const tint = (c,p) => `color-mix(in srgb, ${C[c]} ${p}%, white)`;
+let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+/* 공원 전도: 폭 약 3.6km. 1마일 ≈ 210px */
+const OUT = "M168 48 L318 26 L452 52 L528 120 L566 238 L548 352 L470 448 L330 500 L214 486 L118 420 L62 318 L74 196 L112 104 Z";
+let trees = ""; for (let i=0;i<160;i++){ const x=80+rnd()*470, y=40+rnd()*450; const r=4+rnd()*6; trees += `<circle cx="${x|0}" cy="${y|0}" r="${r|0}" fill="var(--park2)"/>`; }
+let deer = ""; for (let i=0;i<12;i++){ const x=390+rnd()*110, y=330+rnd()*80; deer += `<path d="M${x|0} ${y|0}h7l2-4m-2 4v4m-7-4v4" stroke="#6b4a2b" stroke-width="1.6" fill="none"/>`; }
+$("park").innerHTML = `<svg viewBox="0 0 600 520" role="img" aria-label="뉴 파크 전도">
+<defs><clipPath id="pk"><path d="${OUT}"/></clipPath><pattern id="furrow" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="var(--field)"/><line x1="0" y1="0" x2="0" y2="8" stroke="#a39069" stroke-width="1"/></pattern></defs>
+<rect width="600" height="520" fill="var(--bg)"/>
+<path d="${OUT}" fill="var(--park)"/>
+<g clip-path="url(#pk)">${trees}<path d="M40 180 L190 150 L215 300 L160 410 L40 420 Z" fill="url(#furrow)" opacity=".95"/></g>
+<path d="${OUT}" fill="none" stroke="#9a5a3c" stroke-width="3" stroke-dasharray="9 4"/>
+<ellipse cx="276" cy="268" rx="34" ry="15" fill="var(--water)" transform="rotate(-18 276 268)"/><ellipse cx="306" cy="292" rx="22" ry="11" fill="var(--water)" transform="rotate(-18 306 292)"/>
+${deer}
+<g class="seg" data-id="r8" tabindex="0" role="button" aria-label="Room Eight"><rect x="128" y="262" width="26" height="18" fill="${tint("Green",55)}" stroke="#7a766d"/><text x="141" y="252" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="20" fill="#1a1b20">8</text></g>
+<rect x="352" y="196" width="16" height="16" fill="${C.Claret}" stroke="#b38b3a" stroke-width="2"/>
+<rect x="340" y="184" width="40" height="40" fill="none" stroke="#1a1b20" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M360 224 L360 300" stroke="#c9bb9c" stroke-width="3"/>
+<g font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="19" fill="#3d4a3a" style="paint-order:stroke;stroke:var(--park);stroke-width:4px">
+<text x="388" y="196">본관</text><text x="252" y="318" text-anchor="middle">Pen Ponds</text><text x="120" y="350" text-anchor="middle">Fields</text><text x="446" y="424" text-anchor="middle">Deer Park</text></g>
+<g font-family="Cormorant Garamond,Georgia,serif" font-size="16" fill="#62646d"><text x="150" y="38">Richmond</text><text x="470" y="44">Roehampton</text><text x="512" y="410">Robin Hood</text><text x="196" y="508">Kingston</text><text x="14" y="300">Ham</text></g>
+<g transform="translate(372 486)"><line x1="0" y1="0" x2="210" y2="0" stroke="#1a1b20" stroke-width="2"/><line x1="0" y1="-5" x2="0" y2="5" stroke="#1a1b20" stroke-width="2"/><line x1="210" y1="-5" x2="210" y2="5" stroke="#1a1b20" stroke-width="2"/><text x="105" y="22" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="17" fill="#1a1b20">1 mile</text></g>
+<g transform="translate(568 470)" font-family="Cormorant Garamond,Georgia,serif" font-size="16" fill="#1a1b20"><path d="M0 -26 L6 -6 L0 -10 L-6 -6 Z" fill="#1a1b20"/><text y="8" text-anchor="middle">N</text></g>
+</svg>`;
+const seg = (id,x,y,w,h) => { const r = ROOMS.find(o=>o.id===id); return `<g class="seg" data-id="${id}" tabindex="0" role="button" aria-label="${esc(r.name)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${tint(r.c, r.c==="None"?20:42)}" stroke="#7a766d" stroke-width="1.2"/><text x="${x+w/2}" y="${y+h/2+12}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="34" fill="#1a1b20">${r.n}</text></g>`; };
+$("plan").innerHTML = `<svg viewBox="0 0 600 520" role="img" aria-label="본관 확대도">
+<rect width="600" height="520" fill="var(--park)"/>
+<path d="M300 476V520" stroke="#c9bb9c" stroke-width="14"/>
+<rect x="110" y="40" width="380" height="400" fill="#ece7dc" stroke="#7a766d" stroke-width="1.5"/>
+<rect x="175" y="105" width="105" height="115" fill="var(--park2)"/><rect x="320" y="105" width="105" height="115" fill="var(--park2)"/><rect x="175" y="260" width="105" height="115" fill="var(--park2)"/><rect x="320" y="260" width="105" height="115" fill="var(--park2)"/>
+${seg("r3",110,40,190,65)}${seg("r4",300,40,190,65)}${seg("r2",425,105,65,135)}${seg("r5",425,240,65,135)}${seg("rd",300,375,190,65)}${seg("r6",110,375,190,65)}${seg("r1",110,240,65,135)}${seg("r7",110,105,65,135)}
+<rect x="278" y="440" width="44" height="28" fill="${C.Red}" stroke="#7a766d"/>
+<g class="seg" data-id="r9" tabindex="0" role="button" aria-label="Room Nine"><circle cx="300" cy="240" r="46" fill="${C.Claret}" stroke="#b38b3a" stroke-width="4"/><text x="300" y="252" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="34" fill="#fff">9</text></g>
+<g font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="20" fill="#3d4a3a"><text x="300" y="28" text-anchor="middle">North Wing</text><text x="336" y="500">Gate</text><text x="227" y="166" text-anchor="middle">Court</text></g>
+</svg>`;
+$("rooms").innerHTML = ROOMS.map(r => `<li><button type="button" data-id="${r.id}" style="--c:${C[r.c]}"><i>${r.n}</i><span>${esc(r.name)}</span></button></li>`).join("");
+const pick = id => { const r = ROOMS.find(o=>o.id===id); document.querySelectorAll("[data-id]").forEach(el => el.classList.toggle("on", el.dataset.id===id)); $("detail").style.setProperty("--c", C[r.c]); $("detail").innerHTML = `<h3>${esc(r.name)}</h3><p>${esc(r.d)}</p>`; };
+document.querySelectorAll("[data-id]").forEach(el => { el.addEventListener("click", () => pick(el.dataset.id)); el.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(el.dataset.id); } }); });
+pick("r9");
+
+/* 학생 명부 */
+const SINTRO = {"콘스턴스": "과정 Ⅳ의 수석 학생으로, 모든 실무를 정해진 절차대로 빈틈없이 수행함. 후배에게도 단정한 존댓말을 쓰며 모범을 보이나, 완벽을 추구하는 나머지 스스로에게 지나치게 엄격한 면이 있음. 같은 과정의 킷과 선의의 경쟁을 이어 가며 서로의 성장을 이끌고 있음.", "레티스": "먼지와 얼룩의 흔적으로 지난 일을 읽어 내는 관찰력이 뛰어나 정화·보존 실습에서 독보적인 성취를 보임. 말끝을 늘이는 느긋한 태도로 일관하나, 맡은 일의 결과물은 늘 정확함. 오후 시간의 집중력 관리가 과제로 보임.", "템피": "농가의 맏이로 자라 성실하고 부지런하며, 궂은일을 먼저 찾아 나섬. 물자를 아끼는 습관이 몸에 배어 세탁장의 낭비를 크게 줄임. 다만 쓸 수 없는 물건까지 버리지 못하는 경향이 있어 정리 습관을 기를 필요가 있음.", "프루던스": "스틸룸 약제 조제에 재능이 뛰어나 과정 Ⅳ 가운데서도 손꼽히는 실력을 보임. 새로 만든 보양차를 동료들에게 권하며 효능을 확인하는 등 탐구심이 왕성함. 마구간 실습에서는 긴장하는 모습을 보여 차분한 적응이 기대됨.", "메이블": "맛과 향을 가려내는 감각이 탁월하여 독 감별 실습에서 뛰어난 성과를 거둠. 음식에 대한 애정이 깊어 주방 실습에 늘 즐겁게 참여함. 간을 보는 양이 지나칠 때가 있어 절제가 필요함.", "필리파": "가문의 재건이라는 분명한 목표를 품고 입학하여 학업에 임하는 태도가 진지함. 자존심이 강하나 부족한 점을 인정하고 끈기 있게 연습하는 노력파임. 칼을 다루는 실습에서 두려움을 보이나 꾸준히 극복하고 있음.", "주디스": "수 계산이 학년에서 가장 빠르며, 4년 과정을 밟는 보기 드문 인재임. 모든 일을 값으로 환산해 판단하는 실리적인 시각을 지님. 또래와 어울리는 데 서툴러 교우 관계를 넓히는 경험이 필요함.", "아그네스": "7년 과정을 차근차근 밟아 온 성실한 학생으로, 장부 관리에서 냉정하고 정확한 판단력을 보임. 원칙에 어긋나는 일을 그냥 넘기지 않음. 같은 종료 평가를 앞둔 동료와의 관계에서 여유를 갖기를 바람.", "아네커": "네덜란드 공화국 홀란트 주에서 온 유학생으로, 밝고 실리적인 성격으로 낯선 환경에 빠르게 적응함. 상업 감각이 뛰어나 계약 실습에서 좋은 성과를 냄. 영어 속담을 종종 잘못 쓰나, 그 덕에 주위에 웃음이 끊이지 않음.", "킷": "버틀러가 되겠다는 뚜렷한 목표를 지니고 의전 실습에 누구보다 성실히 임함. 정해진 순서와 원칙을 철저히 지키나 상황에 맞춘 융통성은 보완이 필요함. 담당 교관과 자주 의견이 부딪히나 그 과정에서 크게 성장하고 있음.", "수재나": "늘 웃는 얼굴로 협상에 임하며 상대의 양보를 이끌어 내는 능력이 뛰어남. 감정을 드러내지 않는 침착함이 외교 실습에서 큰 장점이 됨. 친한 친구 앞에서는 속마음을 숨기지 못하는 솔직한 면도 있음.", "베스": "누구에게나 먼저 다가가는 친화력이 뛰어나 교우 관계가 매우 넓음. 신분과 서열을 의식하지 않는 태도가 장점이자 의전 실습의 과제임. 존재감이 적은 동급생을 늘 살뜰히 챙기는 따뜻한 마음을 지님.", "그레이스": "서번츠 홀의 대화 속에서 필요한 정보를 자연스럽게 모으는 재능이 뛰어남. 상대가 편하게 말을 꺼내도록 하는 화술을 지녔으나, 자신의 이야기는 좀처럼 하지 않음. 기록을 암호로 남기는 습관이 있어 다시 읽는 연습이 필요함.", "에이비스": "주위에 드러나지 않고 움직이는 은신 실습에서 특출한 재능을 보임. 조용하고 성실하나 존재감이 적어 출석 확인에서 자주 누락됨. 스스로를 드러내는 자신감을 기르는 것이 과제임.", "헤스터": "천진하고 밝은 성격으로 서번츠 홀에 활기를 불어넣음. 들은 이야기를 쉽게 옮기는 경향이 있어 비밀 유지 교육이 특히 필요함. 호기심이 많아 무엇이든 배우려는 의욕이 큼.", "조안": "풋맨 수석으로 정문 문루의 경비와 명부 관리를 책임감 있게 수행함. 과묵하나 맡은 일에 한 치의 소홀함이 없으며, 실력으로 주위의 편견을 넘어섬. 현직 원수를 본받아 방위 실습에 임하는 자세가 매우 진지함.", "어슐라": "은쟁반 하나로 여러 상대를 막아 내는 호신술 실력이 뛰어남. 시원시원한 성격으로 동료들에게 신뢰를 받음. 귀여운 것 앞에서 경계가 느슨해지는 점은 주의가 필요함.", "클레멘스": "검술 명가 출신으로 무예의 기본기가 탄탄함. 메이드복이 불편하다는 불평을 자주 하나 실습에는 누구보다 성실히 참여함. 형식과 실무의 균형을 익혀 가는 중임.", "루시": "상대에게 어울리는 옷차림과 분장을 정확히 찾아내는 안목이 뛰어남. 맡은 사람을 꾸미는 데는 빈틈이 없으나, 자기 자신의 취향을 묻는 질문에는 답을 찾지 못함. 스스로를 돌아보는 경험이 성장의 계기가 될 것으로 기대됨.", "줄리아나": "분장 기술만으로 매일 다른 인물이 되는 변장 실력이 학년 최고 수준임. 장난기가 많아 가면극의 밤마다 동료들을 놀라게 함. 맨얼굴이 드러나는 상황을 몹시 부끄러워하여 자신감을 기를 필요가 있음.", "마저리": "왕족 시녀라는 꿈을 품고 의상 실습에 열정적으로 임함. 사람과 옷차림을 스케치로 남기는 습관이 있어 관찰 기록이 풍부함. 변장한 사람을 알아보는 연습이 더 필요함.", "오드리": "법전과 조문에 대한 이해가 깊어 영지 관리 실습에서 정확한 판단을 내림. 자신의 길을 스스로 선택한 결단력이 돋보임. 주방 실습의 기본기는 보완이 필요함.", "제인": "서리 주 메로 장원 출신으로, 고향의 영지를 대리인으로서 지키겠다는 분명한 목표를 지님. 영지 관리와 측량 실습에 진지하게 임하며 책임감이 강함. 감정을 안으로 삭이는 편이라 주위에 도움을 청하는 연습이 필요함."};
+const PEOPLE = {};
+const pbtn = (key, n, name, c) => `<button type="button" class="pbtn" data-p="${key}" aria-label="${esc(name)} 프로필 크게 보기">${thumb(n, name, c)}</button>`;
+
+const S = [[33,"콘스턴스","White","Ⅳ","L2",18,"수석 학생"],[6,"레티스","White","Ⅲ","L2",16,""],[36,"템피","White","Ⅱ","L1",14,"본명 템퍼런스"],[39,"프루던스","Orange","Ⅳ","L2",17,""],[12,"메이블","Orange","Ⅱ","L1",15,""],[40,"필리파","Orange","Ⅱ","L1",14,""],[31,"주디스","Gold","Ⅳ","L2",14,"4년 과정"],[17,"아그네스","Gold","Ⅳ","L2",17,""],[18,"아네커","Gold","Ⅲ","L2",16,"네덜란드 공화국 홀란트 주 유학생"],[35,"킷","Blue","Ⅳ","L2",18,"본명 캐서린"],[16,"수재나","Blue","Ⅲ","L2",16,""],[13,"베스","Blue","Ⅱ","L1",15,""],[2,"그레이스","Black","Ⅳ","L2",17,""],[24,"에이비스","Black","Ⅱ","L1",15,""],[41,"헤스터","Black","Ⅱ","L1",14,""],[30,"조안","Red","Ⅳ","L2",18,"풋맨 학생 대표"],[22,"어슐라","Red","Ⅲ","L2",16,""],[34,"클레멘스","Red","Ⅱ","L1",15,""],[8,"루시","Purple","Ⅳ","L2",17,""],[32,"줄리아나","Purple","Ⅲ","L2",15,"5년 과정"],[11,"마저리","Purple","Ⅱ","L1",14,""],[26,"오드리","Green","Ⅳ","L2",17,""],[29,"제인","Green","Ⅲ","L2",16,"서리 주 메로 장원 출신"]];
+const SUR = {콘스턴스:"펠",레티스:"웨인",템피:"브램블",프루던스:"오클리",메이블:"코터",필리파:"애버리",주디스:"펜",아그네스:"톨버트",아네커:"포스",킷:"해로",수재나:"펜윅",베스:"털리",그레이스:"할로웨이",에이비스:"로",헤스터:"퀼",조안:"메이스",어슐라:"브룩",클레멘스:"레이븐",루시:"웨어",줄리아나:"모트",마저리:"핌",오드리:"하트웰",제인:"메로"};
+const GRADE = {L1:"견습 메이드",L2:"정규 메이드"};
+const COLS = ["White","Orange","Gold","Blue","Black","Red","Purple","Green"];
+const renderS = f => { let html = ""; for (const col of COLS) { if (f!=="all" && f!==col) continue; html += `<tr class="gh"><td colspan="6">${col}</td></tr>` + S.filter(s => s[2]===col).map(s => `<tr><td>${pbtn("s"+s[0], s[0], s[1], s[2])}</td><td data-l=""><b>${esc(s[1])} ${esc(SUR[s[1]])}</b></td><td data-l="전공">${s[2]}</td><td data-l="과정">${s[3]}</td><td data-l="단계" class="nowrap">${s[4]} · ${GRADE[s[4]]}</td><td data-l="나이" class="nowrap">${s[5]}세</td></tr>`).join(""); } $("sRows").innerHTML = html; $("sChips").querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f===f)); };
+$("sChips").innerHTML = [["all","전체"]].concat(COLS.map(c=>[c,c])).map(f => `<button class="chip" type="button" data-f="${f[0]}" style="--c:${C[f[0]]||"#1a1b20"}" aria-pressed="false">${f[1]}</button>`).join("");
+$("sChips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) renderS(b.dataset.f); });
+for (const x of S) PEOPLE["s"+x[0]] = {n:x[0],name:x[1]+" "+SUR[x[1]],c:x[2],role:x[2]+" 과정 "+x[3],major:x[2],grade:x[4]+" · "+GRADE[x[4]],age:x[5]+"세",intro:SINTRO[x[1]]};
+renderS("all");
+
+/* 교직원 명부 · 이미지 번호는 이름 가나다순 */
+const STAFF = [
+ ["학장",[[25,"엘리너 그레인저","Black","학장 · 평의회 의장","Black","L8","47세","1702년 제3대 학장으로 취임하여 학교 운영 전반을 총괄함. 전 국무비서 출신으로 엄격하고 공정한 판단을 내리며, 말을 짧게 끊는 화법으로 학생들에게 깊은 신뢰를 받음. 창립자가 거둔 양녀로, 학교의 전통을 지키는 데 남다른 책임감을 보임."]]],
+ ["교관",[[9,"마거릿 헤일","White","White 교관","White","L7 · 수석 메이드","52세","하우스키핑 교관으로, 온화하면서도 원칙을 굽히지 않는 지도로 학생들의 신망이 두터움. 방의 상태만 보고도 학생의 마음을 헤아리는 세심함을 지님. 괴담을 몹시 싫어하여 기숙 동의 소문을 엄격히 단속함."],[28,"이자벨 크로프트","Orange","Orange 교관","Orange","L7 · 수석 메이드","38세","전 왕실 부주방장 출신의 주방·약제 교관으로, 독을 혀끝으로 가려내는 감각을 지님. 호탕하고 목소리가 커서 주방 실습은 늘 활기가 넘침. 칼을 겁내는 학생에게도 끈기 있게 기본기를 가르침."],[38,"프랜시스 웰드","Gold","Gold 교관","Gold","L7 · 수석 메이드","44세","열쇠와 장부 교관으로, 모든 판단을 숫자로 말하는 냉철한 지도 방식을 지님. 벌점에 이자를 붙이는 엄격한 규정으로 Room Three의 기강을 세움. 공과 사를 철저히 구분함."],[21,"앨리스 페어팩스","Blue","Blue 교관","Blue","L7 · 수석 메이드","35세","의전과 외교 교관으로, 공적인 자리에서의 예법은 흠잡을 데가 없음. 사석에서는 거침없고 직설적인 조언으로 학생들의 실전 감각을 길러 줌. 원칙을 중시하는 학생과 자주 토론하며 함께 성장함."],[4,"도로시 레인","Black","Black 교관","Black","L6 · 수석 메이드","40세","소문과 첩보 교관으로, 학장의 옛 부하 출신임. 졸린 얼굴과 달리 주위의 모든 말을 놓치지 않는 귀를 지님. 학생들에게 듣는 법부터 가르치는 독특한 지도 방식을 고수함."],[37,"토머스 브랜드","Red","Red 교관 · 마구간 관리","Red","L7 · 수석 메이드","49세","풋맨과 방위 교관으로 마구간 관리를 겸함. 퇴역 근위병 출신으로 거구에 과묵하나, 말들에게는 누구보다 다정함. 짧은 지시로 기본자세를 반복 연습시키는 엄격한 교관임."],[15,"비어트리스 노리스","Purple","Purple 교관","Purple","L6 · 수석 메이드","33세","레이디스 메이드와 위장 교관으로, 유행을 앞서 읽는 안목으로 이름이 높음. 학생들의 옷차림에 날카로운 평을 아끼지 않음. 정작 본인은 늘 검은 드레스 한 벌만 고집함."],[27,"위니프리드 애시","Green","Green 교관","Green","L7 · 수석 메이드","61세","스튜어드와 통치 교관으로, 뉴 파크의 농장과 사냥터 관리를 지도함. 느긋한 성품으로 교내 분쟁을 중재하며, 분쟁이 나면 차부터 끓여 양쪽을 앉힘. 법 조문을 노래로 외워 가르치나 음정은 정확하지 않음."]]],
+ ["관리",[[7,"로즈메리 웨더","Gold","사감 · 하우스키퍼","Gold","L5 · 차석 메이드","28세","기숙 동 사감 겸 하우스키퍼로, 열쇠 장부로 모든 출입을 기록함. 학생들에게 밝은 큰언니로 통하나 규칙 앞에서는 단호하며, 꾸중할 때는 존댓말로 바뀜. 매주 금요일 방 점검을 빠짐없이 시행함."],[1,"기념실 관리인","Claret","Room Nine 관리 메이드","—","—","—","중앙 탑 Room Nine의 청소와 관리를 전담함. 수수한 흰 드레스 차림으로 근무하며, 명부에 이름이 기재되어 있지 않음. 학생들의 질문에는 친절히 답하나 자신에 관한 이야기는 하지 않음."]]],
+ ["평의회",[[20,"앤 휘틀록","Blue","평의회 · 제2대 학장","Blue","L7 · 수석 메이드","78세","1686년부터 1702년까지 제2대 학장을 지냈으며, 현재 평의회 위원으로 활동함. 웃는 얼굴로 협상에 임하나 학교에 불리한 조건에는 한 치도 물러나지 않음. 현 학장을 어릴 때부터 가까이에서 지켜본 사이임."],[42,"휴 레이시","White","평의회 · 왕실 대리인","White","L7 · 수석 메이드","56세","왕실 대리인으로 왕실 사금고의 학교 후원을 담당함. 늘 웃는 얼굴이나 예산 앞에서는 분명히 선을 긋는 깐깐함을 지님. 매달 창립자 추모를 위해 Room Nine을 찾음."],[14,"브리짓 스트랜드","Red","평의회 졸업생 대표 · 원수","Red","L8","41세","현직 원수이자 졸업생 후원 1위로 평의회 졸업생 대표를 맡고 있음. 대륙 전선에서 동맹군의 경호를 지휘하여 학교 행사 때에만 모습을 보임. 호쾌한 성품으로 Red 학생들의 동경을 한몸에 받음."],[19,"아라벨라 스토","None","평의회 후원 귀족 대표 · 공작부인","—","—","27세","후원 귀족 대표로 평의회에 참여하는 젊은 공작부인임. 화려한 차림과 장난기 넘치는 언행으로 회의장의 분위기를 바꿈. 우수 졸업생을 자기 저택으로 데려가려는 데 관심이 많음."],[10,"마사 코","None","평의회 도시 길드 대표","—","—","29세","도시 길드 대표로 평의회에 참여함. 실리를 중시하는 장사꾼으로, 숫자를 앞세워 예산 논의를 이끎. 학교의 자체 수입 확대에 특히 관심이 큼."]]],
+ ["외부",[[23,"에드먼드 크레인","Gold","왕립 자격원 외부 평가관 겸 감찰관","Gold","L7 · 수석 메이드","51세","왕립 자격원에서 파견된 외부 평가관 겸 감찰관으로, 학기 중 매주 목요일 학교에 머묾. 정중하지만 차가운 태도로 규정 조항을 정확히 인용하여 판정함. 제도의 공정함에 대한 신념이 확고함."],[3,"너새니얼 프라이어","None","실습 저택 주인 · 신흥 젠트리","—","—","26세","서리 주 메로 장원을 사들인 신흥 젠트리로, 과정 Ⅱ 학생들의 실습 파견처를 운영함. 공인 메이드를 처음 고용하여 서툰 점이 많으나 메이드를 정중히 대하는 선한 주인임. 평가서 한 장에 가문의 격이 걸려 늘 노심초사함."],[5,"도카스 핀치","White","졸업생 · 프라이어 저택","White","L3 · 상급 메이드","19세","직전 대 수석 학생으로 졸업하여 프라이어 저택의 유일한 공인 메이드로 근무함. 혼란스러운 저택을 홀로 꾸려 가며 사회 초년생의 고단함을 겪고 있음. 주말마다 학교를 찾아 후배들에게 현실적인 조언을 전하며, 거의 매일 편지를 씀."]]]
+];
+for (const g of STAFF) for (const p of g[1]) PEOPLE["t"+p[0]] = {n:p[0],name:p[1],c:p[2],role:p[3],major:p[4],grade:p[5],age:p[6],intro:p[7]};
+$("staffList").innerHTML = STAFF.map(g => `<h3 class="grp">${g[0]}</h3><div class="cards">` + g[1].map(p => `<div class="card">${pbtn("t"+p[0], p[0], p[1], p[2])}<div><b>${esc(p[1])}</b><div class="rl">${esc(p[3])}</div></div></div>`).join("") + `</div>`).join("");
+
+
+/* 프로필 확대 */
+const dlg = $("profile");
+document.addEventListener("click", e => { const b = e.target.closest(".pbtn"); if (!b) return; const p = PEOPLE[b.dataset.p]; if (!p) return;
+ $("pfPic").style.setProperty("--c", C[p.c]); $("pfPic").innerHTML = `<span>${esc(p.name.slice(0,1))}</span><img src="${p.n}.png" alt="" onerror="this.remove()">`;
+ $("pfName").textContent = p.name; $("pfRole").textContent = p.role; $("pfMajor").textContent = p.major; $("pfGrade").textContent = p.grade; $("pfAge").textContent = p.age; $("pfIntro").textContent = p.intro;
+ if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
+$("pfClose").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+/* 입학 안내 목차 */
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { const t = $(b.dataset.go); if (t) t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }));
+/* 맨 위로 */
+const top = $("totop");
+addEventListener("scroll", () => top.classList.toggle("show", scrollY > 600), {passive:true});
+top.addEventListener("click", () => scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
+
+/* 화면 전환 */
+const VIEWS = ["students","staff","calendar","admissions"];
+const route = () => { if (dlg.open) dlg.close(); const h = location.hash.slice(1); const v = VIEWS.includes(h) ? h : "home"; for (const id of ["home",...VIEWS]) $("v-"+id).hidden = id!==v; document.querySelectorAll(".util a").forEach(a => { if (a.dataset.v===v && v!=="home") a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }); if (v!=="home") window.scrollTo(0,0); else if (h) { const t = $(h); if (t) t.scrollIntoView(); } else window.scrollTo(0,0); };
+window.addEventListener("hashchange", route); route();
+}
+</script>
+</body>
+</html>
